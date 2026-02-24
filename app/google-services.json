@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "329314279599",
+    "project_id": "pinterestclone-957a0",
+    "storage_bucket": "pinterestclone-957a0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:329314279599:android:2d289caf7f6d00fb2ff45a",
+        "android_client_info": {
+          "package_name": "com.example.pinterestclone"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "329314279599-qgh55te2i7busnsubni30nagkq2kavs9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA2W3j6n5hRjwEC_Zj_79eWN3TPLZW3UmU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "329314279599-qgh55te2i7busnsubni30nagkq2kavs9.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

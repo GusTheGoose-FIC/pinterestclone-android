@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="64dp"
+    android:layout_height="64dp"
+    android:layout_marginEnd="10dp">
+
+    <ImageView
+        android:id="@+id/imageThumb"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:background="@drawable/pin_placeholder"/>
+
+    <ImageView
+        android:id="@+id/btnRemove"
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:layout_gravity="top|end"
+        android:layout_margin="4dp"
+        android:background="@drawable/avatar_background"
+        android:padding="2dp"
+        android:src="@drawable/ic_close"/>
+
+    <ImageView
+        android:id="@+id/iconDrag"
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="4dp"
+        android:background="@drawable/avatar_background"
+        android:padding="2dp"
+        android:src="@drawable/ic_drag"/>
+
+    <TextView
+        android:id="@+id/textCover"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|start"
+        android:layout_margin="4dp"
+        android:background="@drawable/cover_badge"
+        android:paddingStart="6dp"
+        android:paddingEnd="6dp"
+        android:paddingTop="2dp"
+        android:paddingBottom="2dp"
+        android:text="Portada"
+        android:textSize="10sp"
+        android:textColor="@android:color/white"
+        android:visibility="gone"/>
+</FrameLayout>

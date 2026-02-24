@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="red">#E60023</color>
+    <color name="pinterest_red">#E60023</color>
+    <color name="backgroundColor">#101010</color>
+    <color name="gray_100">#1A1A1A</color>
+    <color name="gray_300">#2A2A2A</color>
+    <color name="text_primary">#F2F2F2</color>
+    <color name="text_secondary">#B0B0B0</color>
+</resources>

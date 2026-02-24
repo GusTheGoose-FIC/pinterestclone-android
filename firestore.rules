@@ -1,0 +1,72 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function counterDeltaIsValid(field) {
+      return request.resource.data.diff(resource.data).changedKeys().hasOnly([field]) &&
+        request.resource.data[field] is number &&
+        resource.data[field] is number &&
+        (
+          request.resource.data[field] == resource.data[field] + 1 ||
+          request.resource.data[field] == resource.data[field] - 1
+        );
+    }
+
+    match /pins/{pinId} {
+      allow read: if true;
+
+      // Crear: solo el usuario autenticado como dueño del pin.
+      allow create: if signedIn() &&
+        request.resource.data.userId == request.auth.uid;
+
+      // Actualizar:
+      // - dueño puede actualizar cualquier campo
+      // - otros usuarios solo pueden incrementar/decrementar likeCount o saveCount
+      allow update: if isOwner(resource.data.userId) ||
+        (
+          signedIn() &&
+          (
+            counterDeltaIsValid("likeCount") ||
+            counterDeltaIsValid("saveCount")
+          )
+        );
+
+      // Eliminar: solo dueño del pin.
+      allow delete: if isOwner(resource.data.userId);
+    }
+
+    match /saved_pins/{docId} {
+      allow read: if signedIn() && resource.data.userId == request.auth.uid;
+
+      allow create: if signedIn() &&
+        request.resource.data.userId == request.auth.uid &&
+        request.resource.data.pinId is string;
+
+      allow update, delete: if signedIn() &&
+        resource.data.userId == request.auth.uid;
+    }
+
+    match /likes/{docId} {
+      allow read: if signedIn() && resource.data.userId == request.auth.uid;
+
+      allow create: if signedIn() &&
+        request.resource.data.userId == request.auth.uid &&
+        request.resource.data.pinId is string;
+
+      allow update, delete: if signedIn() &&
+        resource.data.userId == request.auth.uid;
+    }
+
+    match /users/{userId} {
+      allow read: if true;
+      allow create, update, delete: if isOwner(userId);
+    }
+  }
+}

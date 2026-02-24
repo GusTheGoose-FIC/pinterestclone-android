@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.PinterestClone" parent="Theme.Material3.DayNight.NoActionBar">
+
+        <!-- Fondo principal blanco -->
+        <item name="android:windowBackground">@color/backgroundColor</item>
+
+        <!-- Status bar blanca -->
+        <item name="android:statusBarColor">@color/backgroundColor</item>
+
+        <!-- Navigation bar blanca -->
+        <item name="android:navigationBarColor">@color/backgroundColor</item>
+
+        <!-- Texto oscuro en status bar -->
+        <item name="android:windowLightStatusBar">true</item>
+
+        <!-- Texto oscuro en navigation bar -->
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
+
+        <!-- Color primario estilo Pinterest -->
+        <item name="colorPrimary">#E60023</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+
+        <!-- Tipografía base -->
+        <item name="android:fontFamily">sans-serif</item>
+
+        <!-- Quitamos elevation pesada -->
+        <item name="android:elevation">0dp</item>
+
+
+    </style>
+
+    <style name="Theme.PinterestClone.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#E60023</item>
+        <item name="windowSplashScreenAnimatedIcon">@android:drawable/sym_def_app_icon</item>
+        <item name="postSplashScreenTheme">@style/Theme.PinterestClone</item>
+    </style>
+
+</resources>
